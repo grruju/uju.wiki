@@ -106,6 +106,7 @@ if __name__ == "__main__":
 PyQt5와 함께 웹소켓을 사용하는 예제는 다음과 같다.
 - 버튼을 클릭하면 웹소켓에서 가격정보를 가져와서 화면에 출력한다.
 - https://gist.github.com/mr-yoo/a3d1f8a4152f94cf61e4bc566659cd20
+- https://github.com/grruju/uju/blob/grruju/python/websocket-pybithumb-with-pyqt.py
 
 
 ## Private API
