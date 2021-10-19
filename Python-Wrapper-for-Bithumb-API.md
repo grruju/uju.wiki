@@ -118,7 +118,8 @@ bithumb = Bithumb("conkey", "seckey")
 
 #### 수수료 조회
 ```python
-print(bithumb.get_trading_fee())
+for coin in  Bithumb.get_tickers():
+    print(coin, bithumb.get_trading_fee(coin))
 ```
 
 #### 잔고 조회
