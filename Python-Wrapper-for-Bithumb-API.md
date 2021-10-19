@@ -1,6 +1,3 @@
-# bithumb-api
-Python Wrapper for Bithumb API
-
 ## Installation
 ```sh
 pip install pybithumb
