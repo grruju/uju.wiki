@@ -27,6 +27,7 @@ Terminal 창에 뭔가 특수한 역할을 하는 명령을 주는 시작 코드
 `print('\033[95m' + '1.안녕' + '\033[0m') `
 
 `print('\x1b[95m' + '2.안녕' + '\x1b[0m') `
+
 `print('\u001b[95m' + '3.안녕' + '\u001b[0m')`
 
 ![image](https://user-images.githubusercontent.com/89845801/137873635-11bc5c2f-0a85-4671-a7e8-9375ab9f03f7.png)
@@ -46,9 +47,11 @@ Terminal 창에 뭔가 특수한 역할을 하는 명령을 주는 시작 코드
 ![image](https://user-images.githubusercontent.com/89845801/137874217-8858fa4d-1254-448f-b5bc-297ae71dc6dc.png)
 
 예제코드
+
 `print('\033[31m \033[43m' + '글자와 배경 변경' + '\033[0m') `
 
 결과
+
 ![image](https://user-images.githubusercontent.com/89845801/137874366-875d79a5-904e-43b6-b9be-59b93a457c38.png)
 
 코드를 설명하자면
