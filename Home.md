@@ -7,12 +7,15 @@ Text에 색을 주는 것은 사실 Python에 특화된 것은 아닌, ANSI esca
 
 텍스트 앞에 '\033[' 을 주고, 뒤에 어떤 숫자와 'm' 을 붙인 것을 넣어 색이 변경
 
+`\033[  +  숫자  + m`
+
+형태로 사용
+
+
 # 2. Escape 코드 (색 변경을 위한 시작 코드)
-'\033[' 이것을 설명드리면
+'\033[' 이 기호는 Escape sequences 중에서 Control Sequence Introduce (CSI) 를 나타내는 코드.
 
-이 기호는 Escape sequences 중에서 Control Sequence Introduce (CSI) 를 나타내는 코드입니다.
-
-Terminal 창에 뭔가 특수한 역할을 하는 명령을 주는 시작 코드라고 이해하시면 됩니다.
+Terminal 창에 뭔가 특수한 역할을 하는 명령을 주는 시작 코드라고 이해하면 됩니다.
 
 
 숫자가 왜 033 이냐 하면, 033 은 oct 로 ESC 코드를 나타내는 것으로,
@@ -21,3 +24,25 @@ Terminal 창에 뭔가 특수한 역할을 하는 명령을 주는 시작 코드
 
 `\033[  =  \xb1[  =  \u001b[`
 
+`print('\033[95m' + '1.안녕' + '\033[0m') `
+`print('\x1b[95m' + '2.안녕' + '\x1b[0m') `
+`print('\u001b[95m' + '3.안녕' + '\u001b[0m')`
+
+![image](https://user-images.githubusercontent.com/89845801/137873635-11bc5c2f-0a85-4671-a7e8-9375ab9f03f7.png)
+실행결과 모두 95를 사용하였기 때문에 결과값이 동일.
+
+
+# 3. ANSI Text 색 변경 숫자 코드 (글자색, 배경색)
+'숫자m'에서 'm'은 가장 뒤에 붙이는 코드로 생각하면 된다.
+'0m'에서 0은 실제 색 코드가 아닌 색을 원래대로 되돌리는 것으로 보면 된다.
+숫자는 ANSI 표준으로 정해진 규칙이 있다.
+
+![image](https://user-images.githubusercontent.com/89845801/137874108-cffdfc28-96c5-4d8a-9118-337b20dbed98.png)
+
+글자색 뿐만 아니라 배경색도 변경이 된다.
+
+![image](https://user-images.githubusercontent.com/89845801/137874217-8858fa4d-1254-448f-b5bc-297ae71dc6dc.png)
+
+`print('\033[31m \033[43m' + '글자와 배경 변경' + '\033[0m') `
+
+![image](https://user-images.githubusercontent.com/89845801/137874366-875d79a5-904e-43b6-b9be-59b93a457c38.png)
