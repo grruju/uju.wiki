@@ -4,7 +4,7 @@ OpenCV(Open Source Computer Vision)은 오픈 소스 컴퓨터 비전 라이브�
 ## Tesseract OCR 이란?
 테서랙트(Tesseract)는 Apache 2.0 라이선스에 따라 사용할 수 있는 오픈 소스 텍스트 인식 (Open Source OCR) 엔진 입니다. Tesseract는 유니코드 (UTF-8)를 지원 하며 100개 이상의 언어를 지원합니다.  사용시 단점으로 GPU지원을 하지 않으며, 속도가 느린편입니다. 테서랙트 OCR 사용시 유의사항은 본문 아래쪽 내용을 참고하세요.
 ```
-Source Repository: [https://github.com/tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+Source Repository: [https://github.com/tesseract-ocr/tesseract]
 ```
 
 ## 파이썬 테서랙트란?
