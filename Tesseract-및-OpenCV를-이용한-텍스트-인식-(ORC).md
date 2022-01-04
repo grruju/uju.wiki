@@ -8,11 +8,11 @@ OpenCV(Open Source Computer Vision)은 오픈 소스 컴퓨터 비전 라이브�
 ## 파이썬 테서랙트란?
 Python-tesseract는 Google의 Tesseract-OCR Engine을 래핑한 라이브러리입니다. jpeg, png, gif, bmp, tiff 등을 포함하여 Pillow 및 Leptonica 이미징 라이브러리에서 지원하는 모든 이미지 유형을 읽을 수 있으므로 tesseract에 대한 독립 실행 형 호출 스크립트로도 유용합니다. 또한 스크립트로 사용되는 경우 Python-tesseract는 인식 된 텍스트를 파일에 쓰는 대신 인쇄합니다.
 
-## 다운로드
+## 1. 다운로드
 [tesseract-ocr-w64-setup-v5.0.0-alpha.20210506.exe ](https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-v5.0.0-alpha.20210506.exe)
 
 
-## Install
+## 2. Install
 설치 중 Additional language data (download) 옵션에서 Korean 추가
 
 ![1](https://user-images.githubusercontent.com/89845801/148063692-0e91fa76-0b0e-4710-822a-868dce708821.png)
@@ -29,14 +29,14 @@ tesseract --version
 ![3](https://user-images.githubusercontent.com/89845801/148063927-f0ddd250-64b3-46d9-b3c2-7c8ccc6c5ceb.png)
 
 
-## pytesseract install
+## 3. pytesseract install
 python 에서 사용하기 위해 pytesseract 설치
 ```
 pip install pytesseract
 ```
 
-## Python으로 테스트
-### 코드
+## 4. Python으로 테스트
+**코드**
 ```
 from PIL import Image
 import pytesseract
@@ -48,10 +48,11 @@ text = pytesseract.image_to_string(img,lang='kor+eng')
 print (text)
 ```
 
-### 예제
+**예제**
 
 ![4](https://user-images.githubusercontent.com/89845801/148065522-ca7825c2-6413-4619-a5d6-5a544030d79d.png)
 
-### 결과
+**결과**
 
 ![5](https://user-images.githubusercontent.com/89845801/148065526-93cc5278-ac9f-4289-971d-54149b698de2.png)
+
