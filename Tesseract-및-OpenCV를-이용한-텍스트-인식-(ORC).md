@@ -54,7 +54,7 @@ print (text)
 ![5](https://user-images.githubusercontent.com/89845801/148065526-93cc5278-ac9f-4289-971d-54149b698de2.png)
 
 
-
+<br/><br/>
 
 ## OpenCV
 OpenCV(Open Source Computer Vision)은 오픈 소스 컴퓨터 비전 라이브러리이다. 원래는 인텔이 개발하였다. 윈도, 리눅스 등의 여러 플랫폼에서 사용할 수 있다. 실시간 이미지 프로세싱에 중점을 둔 라이브러리이다. 
@@ -206,7 +206,7 @@ er_invplate = er_plate
 인식률의 차이로 발생한 오차이며, 필터나, Canny 등의 상수 값을 조정하여 인식률을 높일 수 있다고 한다...
 
 ## 소스파일
-코드 : pytesseract_opency.py
+코드 : pytesseract_opency.py  
 이미지 : img 폴더의 6.png
 
 ## 시작은 매크로 였으나 옆길로 샌 결과.
