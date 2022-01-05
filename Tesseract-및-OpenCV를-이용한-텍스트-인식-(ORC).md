@@ -79,6 +79,7 @@ blur = cv2.GaussianBlur(img2,(3,3),0)
 cv2.imwrite('blur.jpg',blur)
 ```
 
+
 ![blur](https://user-images.githubusercontent.com/89845801/148089784-db3c3d8b-43f4-4220-a848-6e539fc82396.jpg)
 
 가우시안 필터 적용 전과 후의 차이가 느껴지지 않는다.
@@ -93,3 +94,123 @@ cv2.imwrite('canny.jpg',canny)
 
 ![canny](https://user-images.githubusercontent.com/89845801/148090046-0eb0038f-c056-428e-9d04-d639e2c3c515.jpg)
 
+
+cv2.Canny에 적용되는 Threshold1,2의 값(100,200)은 특정 사진에 맞춰 설정된 값이다. 이외에도 가우시안 값에 적용시킨 3x3 매트릭스 값도 마찬 가지이다.
+이러한 값은 흑백영상에서 명암의 밝기 차이에 대한 변화율이라 생각하면 된다.
+
+이제 엣지를 추출한 이미지에 대해 cv.findContours 함수를 사용하여 canny 이미지에서 Contours를 찾는다.
+
+```
+contours,hierarchy  = cv2.findContours(canny.copy(), cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+```
+
+Contours는 같은 에너지를 가지는 점들을 연결한 선?이다.
+
+<br/>
+
+**### ****OpeCV는 Contour를 찾을때 검은 바탕에 찾는 물체는 흰색으로 설정해주어야 한다.******
+
+전체 이미지에서 Contour의 가로 세로 비율 값과 면적을 통해, 번호판 영역에 벗어난 걸로 추정되는 값들은 제외 시킨다.
+
+```
+for i in range(len(contours)):
+    cnt=contours[i]          
+    area = cv2.contourArea(cnt)
+    x,y,w,h = cv2.boundingRect(cnt)
+    rect_area=w*h  #area size
+    aspect_ratio = float(w)/h # ratio = width/height
+                  
+    if  (aspect_ratio>=0.2)and(aspect_ratio<=1.0)and(rect_area>=100)and(rect_area<=700): 
+        cv2.rectangle(img,(x,y),(x+w,y+h),(0,255,0),1)
+        box1.append(cv2.boundingRect(cnt))
+```
+
+위 스크립트를 통해서 아래와 같은 이미지가 나오게 된다.
+
+![snake](https://user-images.githubusercontent.com/89845801/148210511-2004e8d3-5815-40a6-9226-41eac1b966b0.jpg)
+
+이제 번호판 영역을 추출해야 한다. 위 이미지를 보면 번호판 영역에서 Rectangle들이 정렬로 모여 있는것을 확인할 수 있다.
+<br/>
+
+![9](https://user-images.githubusercontent.com/89845801/148211100-3ad04fd4-5d21-497c-8d38-e4cfe16f8b02.png)  
+
+
+
+위 그림의 화살표처럼 Rectangle과 Rectangle사이 간격과 기울기 값이 일정 범위 안에 들어올 시 카운트를 올리게 된다.
+노란색 화살표의 경우 Rectangle사이 간격이 좁고 기울기의 차가 적으므로 가장 높은 카운트를 가지게 된다.
+
+위의 알고리즘을 적용하기 위해 Contour 배열에 대해 버블정렬을 해준다.
+```
+for i in range(len(box1)): ##Buble Sort on python
+    for j in range(len(box1)-(i+1)):
+        if box1[j][0]>box1[j+1][0]:
+            temp=box1[j]
+            box1[j]=box1[j+1]
+            box1[j+1]=temp
+```
+
+카운트가 가장 높은 Contour 값을 찾으면 번호판의 시작점이 된다.
+
+```
+for m in range(len(box1)):
+    count=0
+    for n in range(m+1,(len(box1)-1)):
+        delta_x=abs(box1[n+1][0]-box1[m][0])
+        if delta_x > 150:
+            break
+        delta_y =abs(box1[n+1][1]-box1[m][1])
+        if delta_x ==0:
+            delta_x=1
+        if delta_y ==0:
+            delta_y=1       
+            gradient =float(delta_y) /float(delta_x)
+        if gradient<0.25:
+            count=count+1
+        #measure number plate size         
+    if count > f_count:
+        select = m
+        f_count = count;
+        plate_width=delta_x
+```
+
+번호판 사이즈 부분에 대해서는 아래 코드 처럼 상수 값으로 Offset을 주어서 추출 한다.
+
+```
+number_plate=copy_img[box1[select][1]-10:box1[select][3]+box1[select][1]+20,box1[select][0]-10:140+box1[select][0]] 
+```
+
+![test232](https://user-images.githubusercontent.com/89845801/148212383-b028c757-384a-4254-ac50-5dc73ebb494a.png)
+
+이제 번호판 여역 이미지에 대해 Gray이미지로 만들어준 다음, cv2.threshold를 사용하여 흑/백의 값만 나올 수 있도록 이진화 처리를 한다.
+```
+plate_gray=cv2.cvtColor(resize_plate,cv2.COLOR_BGR2GRAY)
+ret,th_plate = cv2.threshold(plate_gray,150,255,cv2.THRESH_BINARY)
+```
+![plate_th](https://user-images.githubusercontent.com/89845801/148212480-5a885b47-117b-4360-8506-e4eb6d5f8d3a.jpg)
+
+그리고 erode 작업을 통해 검은색 글자 부분을 더 강조해준다.
+```
+kernel = np.ones((3,3),np.uint8)
+er_plate = cv2.erode(th_plate,kernel,iterations=1)
+er_invplate = er_plate
+```
+
+![er_plate](https://user-images.githubusercontent.com/89845801/148212543-2df23fa5-9bbc-4391-8c90-859168ae5498.jpg)
+
+그리고 pytesseract를 이용하여 인식을 하면,
+
+![image](https://user-images.githubusercontent.com/89845801/148212635-ad3e27cc-28b7-4c08-9279-2b8fb65b1a54.png)
+
+19세 1004의 값이 나와야 하지만, 1941004 의 값이 나왔다.
+한글 '세'글자를 인식하지 못하고 숫자 '4'로 인식된 결과이다.
+인식률의 차이로 발생한 오차이며, 필터나, Canny 등의 상수 값을 조정하여 인식률을 높일 수 있다고 한다...
+
+## 소스파일
+코드 : pytesseract_opency.py
+이미지 : img 폴더의 6.png
+
+## 시작은 매크로 였으나 옆길로 샌 결과.
+끝을 맺고 싶으나 실력이 미비하기에 우선 진행 과정만 정리한다.
+
+## 자세한 내용은 원본을 참조하시길.
+https://emaru.tistory.com/15
